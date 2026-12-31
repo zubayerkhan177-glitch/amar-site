@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>আমার সাইট</title>
+<meta name="description" content="বাড়ি নির্মাণের গাইড ও ব্লগ">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600&family=Noto+Serif+Bengali:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17110f);--ink:light-dark(#231815,#f3e9e5);--mut:light-dark(#6b5a54,#b9a69f);--line:light-dark(#e3d8d3,#3d302b);--brick:light-dark(#9e3a1f,#8a3119);--link:light-dark(#9e3a1f,#ffab8f);--sel:light-dark(#f7ece7,#2a1f1b);--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.75 "Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}h1,h2,h3{font-family:"Noto Serif Bengali",serif;text-wrap:balance}
+button,input,summary{font:inherit;color:inherit}button{background:none;border:1px solid var(--line);border-radius:4px;min-height:44px;padding:4px 14px;cursor:pointer}button:hover{background:var(--sel)}button:disabled{opacity:.5}
+input{background:var(--bg);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:4px 12px;width:100%}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}main:focus{outline:none}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,44px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hero .one{grid-template-columns:minmax(0,52rem)}.hero h1 a{text-decoration:none}.tag.inv{background:#fff;color:#8a3119}
+</style></head><body>
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-block:8px}.top form{display:flex;gap:6px;margin-left:auto}
+#menu{display:flex;align-items:center;gap:10px;font-weight:600}#today{color:var(--mut)}
+.brand{display:block;text-align:center;font:800 clamp(34px,6vw,54px)/1.5 "Noto Serif Bengali",serif;color:var(--ink);text-decoration:none}
+#bar{border-block:1px solid var(--line)}#bar .w{display:flex;overflow-x:auto;scrollbar-width:none}
+#bar a{flex:none;padding:10px 14px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:3px solid transparent}#bar a[aria-current]{border-color:var(--link);color:var(--link)}
+</style>
+<header><div class="top w"><button id="menu" aria-haspopup="dialog"><svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M1 2h20M1 9h20M1 16h20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>মেনু</button><span id="today"></span><form id="find" role="search"><input id="q" type="search" aria-label="খুঁজুন" placeholder="কী খুঁজছেন"><button>খুঁজুন</button></form></div>
+<a class="brand" href="#home">আমার সাইট</a><nav id="bar" aria-label="গ্রুপ"><div class="w"></div></nav></header>
+<style>
+main{min-height:60vh;padding-bottom:56px}
+.hero{background:var(--brick);color:var(--on);padding-block:26px 30px}.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 48px;align-items:end}
+.hero h1{font-size:clamp(20px,2.6vw,26px);line-height:1.5;margin:0}.hero .big{font:800 clamp(40px,6.6vw,68px)/1.2 "Noto Serif Bengali",serif;margin:0;font-variant-numeric:tabular-nums}.hero p{margin:4px 0}.hero a{color:#fff}
+.parts div{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:6px 0;border-top:1px solid #ffffff59}.parts b{font-variant-numeric:tabular-nums}
+.months{display:flex;align-items:flex-end;gap:clamp(3px,.8vw,9px);height:210px}.months div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;line-height:1.35}.months i{background:#ffd9a8;display:block;min-height:2px;margin-bottom:6px}
+.sec{border-top:3px solid var(--brick);margin-top:38px;padding-top:8px}.sec>h2{font-size:25px;line-height:1.6;margin:0 0 8px}.sec>h2 a{color:inherit;text-decoration:none}
+.four{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px 30px}
+.card a{color:inherit;text-decoration:none;display:block}.card h3{font-size:19px;line-height:1.6;margin:2px 0}.card a:hover h3{color:var(--link)}.card p{margin:0;color:var(--mut)}.k{color:var(--link);font-weight:600;font-size:15px}
+.tag{background:var(--brick);color:var(--on);font:600 14px/1.5 "Noto Sans Bengali",sans-serif;padding:1px 8px;margin-right:6px}
+.row{border-top:1px solid var(--line);padding:16px 0}.row h3{margin:0}
+.art{max-width:46rem;padding-top:22px}.art.wide{max-width:none}.art h1,.list h1{font-size:clamp(26px,3.6vw,38px);line-height:1.5;margin:4px 0 10px}.art h3{font-size:20px;margin:26px 0 4px}.meta{color:var(--mut);margin:0 0 16px}
+.list{padding-top:22px}li{margin:5px 0;overflow-wrap:anywhere}ul,ol{padding-left:1.4em}
+.scroll{overflow-x:auto;margin:10px 0 26px}table{border-collapse:collapse;font-size:16px;min-width:50%}th,td{padding:8px 16px 8px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{white-space:nowrap;color:var(--link);border-bottom:2px solid var(--brick)}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lines{columns:2 260px;list-style:none;padding:0}.pn{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:34px;padding-top:14px}.pn a{max-width:47%}
+.msg{border:1px solid var(--link);padding:12px 16px;margin-top:20px}
+</style>
+<main id="main" tabindex="-1"><div class="w list"><h1>লেখা আনা হচ্ছে</h1></div></main>
+<style>
+.foot{border-top:1px solid var(--line);padding-block:14px 28px;color:var(--mut)}.foot .w{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+#drawer{position:fixed;inset:0 auto 0 0;margin:0;width:min(370px,88vw);height:100dvh;max-height:none;border:0;border-right:4px solid var(--brick);padding:0 20px 30px;background:var(--bg);color:var(--ink);overflow-y:auto}#drawer::backdrop{background:#0009}
+.dh{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+#drawer details{border-bottom:1px solid var(--line)}#drawer summary{display:flex;justify-content:space-between;align-items:center;min-height:50px;font-weight:600;cursor:pointer;list-style:none}#drawer summary::-webkit-details-marker{display:none}
+#drawer summary::after{content:"";width:9px;height:9px;margin:0 8px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}#drawer [open]>summary{color:var(--link)}#drawer [open]>summary::after{transform:rotate(-135deg)}
+#drawer details a{display:flex;justify-content:space-between;gap:10px;min-height:44px;align-items:center;padding-left:14px;color:inherit;text-decoration:none}#drawer a:hover{background:var(--sel)}#drawer a span{color:var(--mut)}
+@media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr)}.months{height:160px}.top form{margin:0;flex:1 1 100%;order:3}table{font-size:15px}}
+@media(max-width:480px){.months b{display:none}.months div{font-size:13px;writing-mode:horizontal-tb}}
+</style>
+<footer class="foot"><div class="w"><span id="live" role="status">সংযোগ হচ্ছে</span><button id="re">এখনই হালনাগাদ করুন</button></div></footer>
+<dialog id="drawer" aria-label="মেনু"><div class="dh"><b>আমার সাইট</b><button id="shut">বন্ধ করুন</button></div><nav id="tree"></nav></dialog>
+<script src="app.js"></script>
+</body></html>
