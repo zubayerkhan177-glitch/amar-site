@@ -1,10 +1,10 @@
 {
 'use strict';
 // ---- উৎস: নতুন ডক যোগ করতে এখানে এবং .github/workflows/update.yml ফাইলে একটি করে লাইন বাড়ান ----
-const DOCS=[
- {key:'blog',group:'ব্লগ',id:'1hQcvuozaO-Q8Wd1vR0AgbVR6BGMJZP-xM9yGE3ygY2I'},
- {key:'guide-1',group:'তিনতলা বাড়ি গাইড',id:'1VBy0f6ivfo9SvDb_sIVBLjf-ZS36G6n_T66o6XLzHG4'},
- {key:'guide-2',group:'নির্মাণের ৬ অধ্যায়',id:'1I-9ND3fPlp73rwZD26xNNWWe1hnLNt51hMxJo8j2wNo'}];
+const DOCS=[{key:'public',id:'1VBy0f6ivfo9SvDb_sIVBLjf-ZS36G6n_T66o6XLzHG4'}];
+// ট্যাবের প্রথম বড় শিরোনাম দেখে গ্রুপ ঠিক হয়: "ব্লগ: ..." ও "অধ্যায় ...", বাকি সব গাইড
+const GROUPS=['ব্লগ','তিনতলা বাড়ি গাইড','নির্মাণের ৬ অধ্যায়'].map(x=>x.normalize('NFC'));
+const groupOf=c=>/^ব্লগ/.test(c)?GROUPS[0]:c.startsWith('অধ্যায়'.normalize('NFC'))?GROUPS[2]:GROUPS[1];
 const $=i=>document.getElementById(i),bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const h=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),nfc=s=>String(s).normalize('NFC');
 const norm=s=>nfc(s).toLowerCase().replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
@@ -14,6 +14,7 @@ const ESC=/\\([\\`*_{}\[\]()#+\-.!|<>~=$&^:"'])/g,LINKRE=/\[((?:[^\[\]\\]|\\.)*)
 const clean=s=>s.replace(/\*\*/g,'').replace(ESC,'$1').trim();
 const fmt=s=>h(s.replace(ESC,(_,c)=>`\u0001${c.charCodeAt(0)}\u0002`)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*{2,}/g,'').replace(/\u0001(\d+)\u0002/g,'&#$1;');
 const inline=s=>{s=s.replace(/\\\[((?:[^\[\]\\]|\\.)*?)\\\](?=\()/g,'[$1]');let o='',p=0;for(const m of s.matchAll(LINKRE)){const u=m[2].replace(/\\/g,'');o+=fmt(s.slice(p,m.index))+(u.startsWith('https://')?`<a href="${h(u)}" target="_blank" rel="noopener noreferrer">${fmt(m[1])}</a>`:fmt(m[1]));p=m.index+m[0].length}return o+fmt(s.slice(p))};
+const auto=x=>x.replace(/\( (https:\/\/[^\s<]+) \)/g,(_,u)=>`(<a href="${u}" target="_blank" rel="noopener noreferrer">লিংক</a>)`);
 const LI=/^\s*([-*+]|\d+[.)])\s+(.*)$/;
 function body(L){const o=[];let i=0,m;
  while(i<L.length){const l=L[i].trim();
@@ -24,13 +25,13 @@ function body(L){const o=[];let i=0,m;
   if(m=L[i].match(LI)){const num=/\d/.test(m[1]),it=[];
    while(i<L.length){if((m=L[i].match(LI))&&/\d/.test(m[1])===num){it.push(m[2]);i++}else if(!L[i].trim()&&i+1<L.length&&(m=L[i+1].match(LI))&&/\d/.test(m[1])===num)i++;else break}
    const t=num?'ol':'ul';o.push(`<${t}>${it.map(x=>`<li>${inline(x)}</li>`).join('')}</${t}>`);continue}
-  o.push(`<p>${inline(l)}</p>`);i++}
+  o.push(`<p>${auto(inline(l))}</p>`);i++}
  return o}
 function parseDoc(text,D){
  let cat='',art=null;const arts=[];
  for(const l of nfc(text).split(/\r?\n/)){let m;
   if(m=l.match(/^#\s+(.*)$/)){const t=clean(m[1]);if(!t)continue;cat=t;arts.push(art={cat,t,L:[]})}
-  else if(m=l.match(/^##\s+(.*)$/)){const t=clean(m[1]);if(t)arts.push(art={cat:cat||D.group,t,L:[]})}
+  else if(m=l.match(/^##\s+(.*)$/)){const t=clean(m[1]);if(t)arts.push(art={cat:cat||GROUPS[1],t,L:[]})}
   else if(art)art.L.push(l)}
  const seen={};
  return arts.map(a=>{const M={},K=[];let st=false;
@@ -38,13 +39,13 @@ function parseDoc(text,D){
   const B=body(K);if(!B.length)return null;
   let id='a-'+hash([D.key,a.cat,a.t].join('|'));if(seen[id])id+='-'+(++seen[id]);else seen[id]=1;
   const lead=(B.find(x=>x.startsWith('<p>'))||B.find(x=>!x.startsWith('<h3'))||'').replace(/<\/(td|th|li)>/g,' ').replace(/<[^>]+>/g,'');
-  return {id,t:a.t,g:D.group,c:nfc(M['বিভাগ']||a.cat),sub:'',d:M['তারিখ']||'',f:/কাল্পনিক/.test(M['ধরন']||''),l:lead.length>170?lead.slice(0,170).replace(/&[^;]*$/,'').replace(/\s\S*$/,'')+' …':lead,b:B.join('')}}).filter(Boolean)}
+  return {id,t:a.t,g:groupOf(a.cat),c:nfc(M['বিভাগ']||a.cat),sub:'',d:M['তারিখ']||'',f:/কাল্পনিক/.test(M['ধরন']||''),l:lead.length>170?lead.slice(0,170).replace(/&[^;]*$/,'').replace(/\s\S*$/,'')+' …':lead,b:B.join('')}}).filter(Boolean)}
 // ---- অবস্থা ----
 let A=[],by={},G=[];const got={},when={};
 function build(){
- A=DOCS.flatMap(d=>got[d.key]||[]);by={};
+ A=DOCS.flatMap(d=>got[d.key]||[]);A=GROUPS.flatMap(n=>A.filter(a=>a.g===n));by={};
  A.forEach(a=>{by[a.id]=a;a.x=norm([a.t,a.c,a.g,a.sub,a.d,a.b.replace(/<[^>]+>/g,' ').replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(n))].join(' '))});
- G=DOCS.map(d=>d.group).map(n=>{const I=A.filter(a=>a.g===n),C=[...new Set(I.map(a=>a.c))];return {n,I,C,id:'g-'+hash(n)}}).filter(g=>g.I.length)}
+ G=GROUPS.map(n=>{const I=A.filter(a=>a.g===n),C=[...new Set(I.map(a=>a.c))];return {n,I,C,id:'g-'+hash(n)}}).filter(g=>g.I.length)}
 const cid=(g,c)=>'c-'+hash(g+'|'+c);
 const card=(a,p=true)=>`<div class="card"><a href="#${a.id}"><span class="k">${h(a.sub||a.c)}</span><h3>${a.f?'<span class="tag">কাল্পনিক</span>':''}${h(a.t)}</h3>${p&&a.l?`<p>${a.l}</p>`:''}</a></div>`;
 const row=a=>`<div class="row card"><a href="#${a.id}"><span class="k">${h(a.g)}: ${h(a.sub||a.c)}</span><h3>${a.f?'<span class="tag">কাল্পনিক</span>':''}${h(a.t)}</h3><p>${a.l}</p></a></div>`;
